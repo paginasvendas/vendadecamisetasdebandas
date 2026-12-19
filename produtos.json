@@ -4,17 +4,17 @@
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
    "preco": 60,
+   "selo": "",
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/ACDC.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/ACDC3.jpeg?raw=true"
    ],
-   "selo": "",
    "tamanhos": {
     "P": 10,
     "M": 10,
     "G": 10,
     "GG": 10,
-    "XGG": 10
+    "XGG": 1
    }
   },
   {
@@ -31,7 +31,7 @@
     "M": 10,
     "G": 10,
     "GG": 10,
-    "XGG": 10
+    "XGG": 4
    }
   },
   {
@@ -46,7 +46,7 @@
    "tamanhos": {
     "P": 10,
     "M": 10,
-    "G": 10,
+    "G": 6,
     "GG": 10,
     "XGG": 10
    }
