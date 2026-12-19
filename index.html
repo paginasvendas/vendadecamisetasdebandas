@@ -1507,7 +1507,7 @@ MENU BANDAS
                         <!-- Adicione mais produtos aqui -->
                         <div class="tabela-responsiva" style="padding:20px; overflow-x:auto; text-align:center;">
 
-                            <img fetchpriority="high" decoding="async" src="https://cdn.awsli.com.br/2297/2297081/arquivos/Screenshot_20230601-151922-913.png"
+                            <img id="imgMedidas" fetchpriority="high" decoding="async" src="https://cdn.awsli.com.br/2297/2297081/arquivos/Screenshot_20230601-151922-913.png"
                                 alt="Descrição da imagem"
                                 style="width:100%; max-width:300px; display:block; margin:0 auto 20px;">
 
@@ -1647,7 +1647,7 @@ MENU BANDAS
 
 
                 <div class="logo">
-                    <img fetchpriority="high" decoding="async" src="https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/logo.jpeg?raw=true"
+                    <img id="imgLogo" fetchpriority="high" decoding="async" src="https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/logo.jpeg?raw=true"
                         alt="Logo da Loja">
                     <div id="statusAbertoFechado" class="status-indicador">...</div>
                 </div>
@@ -4733,9 +4733,56 @@ MENU BANDAS
       }
     });
   }
+
+  // Página da loja gerenciada pelo app: logo, imagem das medidas, textos da
+  // faixa do topo e horários de funcionamento. Sem o campo "config" (ou sem
+  // um dos itens), fica o que está escrito no HTML (fallback).
+  // Os horários alimentam o selo Aberto/Fechado, o modal de horários e as
+  // opções de agendamento do pedido (horarioRetirada) que vão no WhatsApp.
+  function aplicarConfig(config){
+    if(!config||typeof config!=='object')return;
+    if(config.logo){const img=document.getElementById('imgLogo');if(img)img.src=config.logo;}
+    if(config.medidasImagem){const img=document.getElementById('imgMedidas');if(img)img.src=config.medidasImagem;}
+    if(Array.isArray(config.faixaTopo)){
+      const barra=document.querySelector('.barra-topo');
+      const conteudo=document.querySelector('.barra-topo-conteudo');
+      const textos=config.faixaTopo.map(t=>String(t||'').trim()).filter(Boolean);
+      if(barra&&conteudo){
+        if(!textos.length){barra.style.display='none';}
+        else{
+          barra.style.display='';
+          conteudo.innerHTML='';
+          // Duas cópias da sequência para o loop infinito da faixa.
+          for(let copia=0;copia<2;copia++)textos.forEach(t=>{
+            const span=document.createElement('span');span.textContent=t;conteudo.appendChild(span);
+            const sep=document.createElement('span');sep.className='separador';sep.textContent='•';conteudo.appendChild(sep);
+          });
+        }
+      }
+    }
+    if(Array.isArray(config.horarios)&&config.horarios.length===7&&typeof horariosFunc!=='undefined'){
+      const valido=h=>h&&/^\d{2}:\d{2}$/.test(h.inicio||'')&&/^\d{2}:\d{2}$/.test(h.fim||'');
+      if(config.horarios.every(valido)){
+        config.horarios.forEach((h,d)=>{horariosFunc[d]={aberto:!!h.aberto,inicio:h.inicio,fim:h.fim};});
+        // Modal de horários (linhas Domingo..Sábado, na ordem do HTML)
+        document.querySelectorAll('.horario-funcionamento .linha').forEach((linha,d)=>{
+          const h=config.horarios[d];if(!h)return;
+          const spans=linha.querySelectorAll('span');
+          if(spans[1])spans[1].textContent=h.aberto?(h.inicio+' - '+h.fim):'Fechado';
+        });
+        // Selo Aberto/Fechado e opções de agendamento do pedido
+        if(typeof verificarAbertoFechado==='function')verificarAbertoFechado();
+        const select=document.getElementById('horarioRetirada');
+        const escolhido=select?select.value:'';
+        if(typeof preencherHorarioRetirada==='function')preencherHorarioRetirada();
+        if(select&&escolhido&&[...select.options].some(o=>o.value===escolhido))select.value=escolhido;
+      }
+    }
+  }
   fetch('produtos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     aplicarBandas(d.bandas);
     aplicarBanners(d.banners);
+    aplicarConfig(d.config);
     if(!d.produtos||!d.produtos.length)return;
     const box=document.querySelector('.container-cards');if(!box)return;
     window.__produtosGerenciados=d.produtos;
