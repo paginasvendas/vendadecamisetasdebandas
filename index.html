@@ -4665,7 +4665,8 @@ MENU BANDAS
       return '<div class="card" data-banda="'+esc(prod.banda)+'" onclick="selecionarProdutoGerenciado('+i+')">'
         +selo+'<div class="swiper produtoSwiper"><div class="swiper-wrapper">'+imgs+'</div><div class="swiper-pagination"></div></div>'
         +'<div class="info"><p class="nome-produto">'+esc(prod.nome)+'</p>'
-        +'<p class="preco"><span>Preço</span> R$'+Number(prod.preco).toFixed(2).replace('.',',')+'</p></div></div>';
+        +(prod.precoPromocional?'<p class="preco"><span>Preço</span> R$'+Number(prod.precoPromocional).toFixed(2).replace('.',',')+' <s style="color:#999;font-size:14px">R$'+Number(prod.preco).toFixed(2).replace('.',',')+'</s></p>'
+          :'<p class="preco"><span>Preço</span> R$'+Number(prod.preco).toFixed(2).replace('.',',')+'</p>')+'</div></div>';
     }).join('');
     if(window.Swiper)box.querySelectorAll('.produtoSwiper').forEach(el=>{
       new Swiper(el,{slidesPerView:1,loop:el.querySelectorAll('.swiper-slide').length>1,
