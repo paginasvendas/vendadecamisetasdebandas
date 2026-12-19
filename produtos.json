@@ -1,19 +1,6 @@
 {
  "produtos": [
   {
-   "nome": "PAULO TESTE",
-   "banda": "Paulo",
-   "preco": 60,
-   "selo": "",
-   "imagens": [],
-   "tamanhos": {
-    "P": 10,
-    "M": 10,
-    "G": 10,
-    "GG": 10
-   }
-  },
-  {
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
    "preco": 60,
