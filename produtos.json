@@ -707,5 +707,213 @@
     "XGG": 10
    }
   }
- ]
+ ],
+ "bandas": [
+  {
+   "nome": "Metallica",
+   "filtro": "metallica",
+   "imagem": "https://github.com/paginasvendas/gestaodedespesaspessoal/blob/main/IMAGENS/metallica.jpg?raw=true"
+  },
+  {
+   "nome": "Iron Maiden",
+   "filtro": "iron maiden",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/54294_iron_maiden.jpg?raw=true"
+  },
+  {
+   "nome": "AC/DC",
+   "filtro": "ac/dc",
+   "imagem": "https://github.com/paginasvendas/gestaodedespesaspessoal/blob/main/IMAGENS/50720_ac_dc.jpg?raw=true"
+  },
+  {
+   "nome": "Ramones",
+   "filtro": "ramones",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/RAMONES1.jpg?raw=true"
+  },
+  {
+   "nome": "Guns In Roses",
+   "filtro": "guns in roses",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/Guns-N-Roses-Emblema.jpg?raw=true"
+  },
+  {
+   "nome": "Anthrax",
+   "filtro": "anthrax",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/antrax.jpeg?raw=true"
+  },
+  {
+   "nome": "The Doors",
+   "filtro": "the doors",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20door1.jpeg?raw=true"
+  },
+  {
+   "nome": "Linkin Park",
+   "filtro": "linkin Park",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/linkpark11515.jpeg?raw=true"
+  },
+  {
+   "nome": "Led Zeppelin",
+   "filtro": "led zeppelin",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/ledd11111.jpeg?raw=true"
+  },
+  {
+   "nome": "Megadeth",
+   "filtro": "megadeth",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/megadeth1.jpeg?raw=true"
+  },
+  {
+   "nome": "Slayer",
+   "filtro": "slayer",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slayer1.jpeg?raw=true"
+  },
+  {
+   "nome": "Judas Priest",
+   "filtro": "judas priest",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/judas%20priest.jpeg?raw=true"
+  },
+  {
+   "nome": "Charlie B. Jr",
+   "filtro": "charlie brown jr",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/charlie.jpeg?raw=true"
+  },
+  {
+   "nome": "Black Sabbath",
+   "filtro": "black sabbath",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black1211515.jpeg?raw=true"
+  },
+  {
+   "nome": "Slipknot",
+   "filtro": "slipknot",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slip23222.jpeg?raw=true"
+  },
+  {
+   "nome": "System of a Down",
+   "filtro": "system of a down",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sistem1512.jpeg?raw=true"
+  },
+  {
+   "nome": "Green Day",
+   "filtro": "green day",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/greenday1212.jpeg?raw=true"
+  },
+  {
+   "nome": "Korn",
+   "filtro": "korn",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/korn15.jpeg?raw=true"
+  },
+  {
+   "nome": "Nirvana",
+   "filtro": "nirvana",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/31142_nirvana.jpg?raw=true"
+  },
+  {
+   "nome": "Sex Pistols",
+   "filtro": "sex pistols",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sexpistols23.jpeg?raw=true"
+  },
+  {
+   "nome": "R.H.C.P",
+   "filtro": "red hot chili peppers",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/WhatsApp%20Image%202026-10-16%20at%2022.25.14%20(1).jpeg?raw=true"
+  },
+  {
+   "nome": "Motorhead",
+   "filtro": "motorhead",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/motorhead.jpeg?raw=true"
+  },
+  {
+   "nome": "The Who",
+   "filtro": "the who",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20who%20223232.jpeg?raw=true"
+  },
+  {
+   "nome": "The Police",
+   "filtro": "the police",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20police2222.jpeg?raw=true"
+  },
+  {
+   "nome": "The Rolling Stones",
+   "filtro": "the rolling stones",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/stones2323.jpeg?raw=true"
+  },
+  {
+   "nome": "Queen",
+   "filtro": "queen",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/queen232.jpeg?raw=true"
+  },
+  {
+   "nome": "Deep Purple",
+   "filtro": "deep purple",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/deep%20purple22.jpeg?raw=true"
+  },
+  {
+   "nome": "Pantera",
+   "filtro": "pantera",
+   "imagem": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/pantera1.jpeg?raw=true"
+  }
+ ],
+ "banners": {
+  "desktop": [
+   {
+    "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/WhatsApp%20Image%202026-06-25%20at%2016.34.03%20(1).jpeg?raw=true"
+   },
+   {
+    "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/WhatsApp%20Image%202026-06-25%20at%2016.34.03.jpeg?raw=true"
+   }
+  ],
+  "mobile": [
+   {
+    "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/WhatsApp%20Image%202026-06-24%20at%2022.27.31.jpeg?raw=true"
+   },
+   {
+    "imagem": "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/WhatsApp%20Image%202026-06-24%20at%2022.27.31%20(1).jpeg?raw=true"
+   }
+  ]
+ },
+ "config": {
+  "logo": "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/logo.jpeg?raw=true",
+  "medidasImagem": "https://cdn.awsli.com.br/2297/2297081/arquivos/Screenshot_20230601-151922-913.png",
+  "faixaTopo": [
+   "Entrega grátis acima de R$ 120,00",
+   "Camisetas 100% Algodão",
+   "Envio em até 1h",
+   "Parcelamos no cartão",
+   "Pati minha gatona"
+  ],
+  "horarios": [
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   },
+   {
+    "aberto": true,
+    "inicio": "09:00",
+    "fim": "20:00"
+   }
+  ]
+ }
 }
