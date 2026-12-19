@@ -4657,7 +4657,10 @@ MENU BANDAS
     window.__produtosGerenciados=d.produtos;
     box.innerHTML=d.produtos.map((prod,i)=>{
       const imgs=(prod.imagens||[]).map(u=>'<div class="swiper-slide"><img src="'+esc(u)+'" alt="'+esc(prod.nome)+'"></div>').join('');
-      const selo=prod.selo?'<div class="selo">'+esc(prod.selo)+'</div>':'';
+      let selo='';
+      if(prod.selo==='Novidade')selo='<div class="etiqueta-nov">Novidade</div>';
+      else if(prod.selo==='Mais vendido')selo='<div class="etiqueta">+ Vendido</div>';
+      else if(prod.selo)selo='<div class="etiqueta">'+esc(prod.selo)+'</div>';
       return '<div class="card" data-banda="'+esc(prod.banda)+'" onclick="selecionarProdutoGerenciado('+i+')">'
         +selo+'<div class="swiper produtoSwiper"><div class="swiper-wrapper">'+imgs+'</div><div class="swiper-pagination"></div></div>'
         +'<div class="info"><p class="nome-produto">'+esc(prod.nome)+'</p>'
