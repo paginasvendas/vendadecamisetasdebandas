@@ -38,15 +38,15 @@
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
    "preco": 60,
+   "selo": "",
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1515.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1616.png?raw=true"
    ],
-   "selo": "",
    "tamanhos": {
     "P": 10,
     "M": 10,
-    "G": 6,
+    "G": 3,
     "GG": 10,
     "XGG": 10
    }
