@@ -4692,8 +4692,50 @@ MENU BANDAS
       sel.value=[...sel.options].some(o=>o.value===atual)?atual:'todos';
     }
   }
+  // Banners gerenciados pelo app: se o JSON tiver o campo "banners",
+  // reconstrói os carrosséis do topo (computador e celular) a partir dele.
+  // Lista vazia esconde aquele carrossel. Sem o campo (ou sem um dos
+  // tipos), fica o banner escrito no HTML (fallback).
+  function aplicarBanners(banners){
+    if(!banners||typeof banners!=='object')return;
+    [['desktop','.banner-container.desktop'],['mobile','.banner-container.mobile']].forEach(par=>{
+      const tipo=par[0],container=document.querySelector(par[1]);
+      if(!container||!Array.isArray(banners[tipo]))return;
+      const lista=banners[tipo].filter(b=>b&&b.imagem);
+      const wrapper=container.querySelector('.swiper-wrapper');
+      if(!wrapper)return;
+      if(container.swiper)container.swiper.destroy(true,true);
+      if(!lista.length){wrapper.innerHTML='';container.style.display='none';return;}
+      container.style.display='';
+      wrapper.innerHTML='';
+      lista.forEach((b,i)=>{
+        const slide=document.createElement('div');slide.className='swiper-slide';
+        const img=document.createElement('img');
+        if(tipo==='desktop'&&i===0)img.fetchPriority='high';else img.loading='lazy';
+        img.decoding='async';img.src=b.imagem;img.alt='Banner';
+        slide.appendChild(img);wrapper.appendChild(slide);
+      });
+      if(window.Swiper){
+        if(tipo==='desktop'){
+          new Swiper(container,{
+            loop:lista.length>1,
+            navigation:{nextEl:'.banner-container.desktop .swiper-button-next',prevEl:'.banner-container.desktop .swiper-button-prev'},
+            autoplay:lista.length>1?{delay:3000}:false
+          });
+        }else{
+          new Swiper(container,{
+            loop:lista.length>1,
+            pagination:{el:'.banner-container.mobile .swiper-pagination',clickable:true},
+            navigation:{nextEl:'.banner-container.mobile .swiper-button-next',prevEl:'.banner-container.mobile .swiper-button-prev'},
+            autoplay:lista.length>1?{delay:3000,disableOnInteraction:false}:false
+          });
+        }
+      }
+    });
+  }
   fetch('produtos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     aplicarBandas(d.bandas);
+    aplicarBanners(d.banners);
     if(!d.produtos||!d.produtos.length)return;
     const box=document.querySelector('.container-cards');if(!box)return;
     window.__produtosGerenciados=d.produtos;
