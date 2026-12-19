@@ -1,9 +1,22 @@
 {
  "produtos": [
   {
+   "nome": "PAULO TESTE",
+   "banda": "Paulo",
+   "preco": 60,
+   "selo": "",
+   "imagens": [],
+   "tamanhos": {
+    "P": 10,
+    "M": 10,
+    "G": 10,
+    "GG": 10
+   }
+  },
+  {
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/ACDC.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/ACDC3.jpeg?raw=true"
@@ -20,7 +33,7 @@
   {
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1001.png?raw=true"
@@ -37,7 +50,7 @@
   {
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1515.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/acdc1616.png?raw=true"
@@ -71,7 +84,7 @@
   {
    "nome": "CAMISETA GUNS IN ROSES",
    "banda": "GUNS IN ROSES",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/GUNS%20IN%20ROSES.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/GUNS3.jpeg?raw=true"
@@ -88,7 +101,7 @@
   {
    "nome": "CAMISETA GUNS IN ROSES",
    "banda": "GUNS IN ROSES",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/guns1000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/guns1001.png?raw=true"
@@ -105,7 +118,7 @@
   {
    "nome": "CAMISETA THE WHO",
    "banda": "THE WHO",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20who122.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20who12.png?raw=true"
@@ -122,7 +135,7 @@
   {
    "nome": "CAMISETA THE POLICE",
    "banda": "THE POLICE",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20police1245.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/the%20police12.png?raw=true"
@@ -139,7 +152,7 @@
   {
    "nome": "CAMISETA QUEEN",
    "banda": "QUEEN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/quenn%201223.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/quenn%2012.png?raw=true"
@@ -156,7 +169,7 @@
   {
    "nome": "CAMISETA IRON DUPLA ESTAMPA",
    "banda": "IRON MAIDEN",
-   "preco": 70.0,
+   "preco": 70,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron%20maiden%20121212.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron%20maiden%20451212.png?raw=true",
@@ -175,7 +188,7 @@
   {
    "nome": "CAMISETA IRON DUPLA ESTAMPA",
    "banda": "IRON MAIDEN",
-   "preco": 70.0,
+   "preco": 70,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron%20Killers4.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron%20Killers2.png?raw=true",
@@ -194,7 +207,7 @@
   {
    "nome": "CAMISETA IRON DUPLA ESTAMPA",
    "banda": "IRON MAIDEN",
-   "preco": 70.0,
+   "preco": 70,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/free%20of%20the%20dark4.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/free%20of%20the%20dark2.png?raw=true",
@@ -213,7 +226,7 @@
   {
    "nome": "CAMISETA DEEP PURPLE",
    "banda": "DEEP PURPLE",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/deep%20121211212.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/deep%2012121.png?raw=true"
@@ -230,7 +243,7 @@
   {
    "nome": "CAMISETA SABBATH DUPLA ESTAMPA",
    "banda": "BLACK SABBATH",
-   "preco": 70.0,
+   "preco": 70,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black%20sabbath%20121115.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black%20sabbath%201211154545.png?raw=true",
@@ -249,7 +262,7 @@
   {
    "nome": "CAMISETA IRON MAIDEN",
    "banda": "IRON MAIDEN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/IRON%20MAIDEN%202.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/IRON3.jpeg?raw=true"
@@ -266,7 +279,7 @@
   {
    "nome": "CAMISETA IRON MAIDEN",
    "banda": "IRON MAIDEN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron1000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/iron1001.png?raw=true"
@@ -283,7 +296,7 @@
   {
    "nome": "CAMISETA METALLICA",
    "banda": "METALLICA",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/METALLICA.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/METALLICA3.jpeg?raw=true"
@@ -300,7 +313,7 @@
   {
    "nome": "CAMISETA METALLICA",
    "banda": "METALLICA",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/metalica14.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/metalica15.png?raw=true"
@@ -317,7 +330,7 @@
   {
    "nome": "CAMISETA RAMONES",
    "banda": "RAMONES",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/RAMONES.jpeg?raw=true",
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/RAMONES3.jpeg?raw=true"
@@ -334,7 +347,7 @@
   {
    "nome": "CAMISETA ANTHRAX",
    "banda": "ANTHRAX",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/antrax1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/antrax2.png?raw=true"
@@ -351,7 +364,7 @@
   {
    "nome": "CAMISETA THE DOORS",
    "banda": "THE DOORS",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/thedoor2.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/thedoors3.png?raw=true"
@@ -368,7 +381,7 @@
   {
    "nome": "CAMISETA LINKIN PARK",
    "banda": "LINKIN PARK",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/link1000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/link1001.png?raw=true"
@@ -385,7 +398,7 @@
   {
    "nome": "CAMISETA LINKIN PARK",
    "banda": "LINKIN PARK",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/link2000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/link2001.png?raw=true"
@@ -402,7 +415,7 @@
   {
    "nome": "CAMISETA LINKIN PARK",
    "banda": "LINKIN PARK",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/linkpark1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/linkpark2.png?raw=true"
@@ -419,7 +432,7 @@
   {
    "nome": "CAMISETA LED ZEPPELIN",
    "banda": "LED ZEPPELIN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/led1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/led2.png?raw=true"
@@ -436,7 +449,7 @@
   {
    "nome": "CAMISETA MEGADETH",
    "banda": "MEGADETH",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/megad1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/megad2.png?raw=true"
@@ -453,7 +466,7 @@
   {
    "nome": "CAMISETA MEGADETH",
    "banda": "MEGADETH",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/mega1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/mega2.png?raw=true"
@@ -470,7 +483,7 @@
   {
    "nome": "CAMISETA SLAYER",
    "banda": "SLAYER",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slayer3.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slayer4.png?raw=true"
@@ -487,7 +500,7 @@
   {
    "nome": "CAMISETA JUDAS PRIEST",
    "banda": "JUDAS PRIEST",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/judaspriest15.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/judaspriest46.png?raw=true"
@@ -504,7 +517,7 @@
   {
    "nome": "CAMISETA CHARLIE BROWN JR",
    "banda": "CHARLIE BROWN JR",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/charlie10.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/charlie11.png?raw=true"
@@ -521,7 +534,7 @@
   {
    "nome": "CAMISETA CHARLIE BROWN JR",
    "banda": "CHARLIE BROWN JR",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/charlie3000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/charlie3001.png?raw=true"
@@ -538,7 +551,7 @@
   {
    "nome": "CAMISETA BLACK SABBATH",
    "banda": "BLACK SABBATH",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black2.png?raw=true"
@@ -555,7 +568,7 @@
   {
    "nome": "CAMISETA BLACK SABBATH",
    "banda": "BLACK SABBATH",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black1212.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/black1313.png?raw=true"
@@ -572,7 +585,7 @@
   {
    "nome": "CAMISETA SLIPKNOT",
    "banda": "SLIPKNOT",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slip1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/slip2.png?raw=true"
@@ -589,7 +602,7 @@
   {
    "nome": "CAMISETA SYSTEM OF A DOWN",
    "banda": "SYSTEM OF A DOWN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sistem1000.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sistem1001.png?raw=true"
@@ -606,7 +619,7 @@
   {
    "nome": "CAMISETA GREEN DAY",
    "banda": "GREEN DAY",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/green1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/green2.png?raw=true"
@@ -623,7 +636,7 @@
   {
    "nome": "CAMISETA KORN",
    "banda": "KORN",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/korn1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/korn2.png?raw=true"
@@ -640,7 +653,7 @@
   {
    "nome": "CAMISETA NIRVANA",
    "banda": "NIRVANA",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/nirvana1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/nirvana2.png?raw=true"
@@ -657,7 +670,7 @@
   {
    "nome": "CAMISETA SEX PISTOLS",
    "banda": "SEX PISTOLS",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sexpistols1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/sexpistols2.png?raw=true"
@@ -674,7 +687,7 @@
   {
    "nome": "CAMISETA MOTORHEAD",
    "banda": "MOTORHEAD",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/motor1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/motor2.png?raw=true"
@@ -691,7 +704,7 @@
   {
    "nome": "CAMISETA PANTERA",
    "banda": "PANTERA",
-   "preco": 60.0,
+   "preco": 60,
    "imagens": [
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/pantera1.png?raw=true",
     "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/pantera2.png?raw=true"
