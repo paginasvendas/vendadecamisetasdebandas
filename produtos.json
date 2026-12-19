@@ -1,6 +1,27 @@
 {
  "produtos": [
   {
+   "nome": "PAULO",
+   "banda": "Teste",
+   "preco": 60,
+   "selo": "Queima de estoque",
+   "imagens": [
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642848531-0-foto.jpg?raw=true",
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642851244-1-foto.jpg?raw=true",
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642853470-2-foto.jpg?raw=true",
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642855423-3-foto.jpg?raw=true",
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642857478-4-foto.jpg?raw=true",
+    "https://github.com/paginasvendas/vendadecamisetasdebandas/blob/main/IMAGENS/1797642868121-5-foto.jpg?raw=true"
+   ],
+   "tamanhos": {
+    "P": 10,
+    "M": 10,
+    "G": 10,
+    "GG": 10,
+    "XGG": 10
+   }
+  },
+  {
    "nome": "CAMISETA AC/DC",
    "banda": "AC/DC",
    "preco": 60,
