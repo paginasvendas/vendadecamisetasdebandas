@@ -4652,7 +4652,48 @@ MENU BANDAS
       if(rotulo){rotulo.style.opacity=esgotado?"0.35":"";rotulo.title=esgotado?"Esgotado":"";}
     });
   };
+  // Bandas gerenciadas pelo app: se o JSON tiver o campo "bandas",
+  // reconstrói o carrossel de imagens e o filtro a partir dele.
+  // Sem o campo, fica o carrossel escrito no HTML (fallback).
+  function aplicarBandas(bandas){
+    if(!Array.isArray(bandas))return;
+    const lista=bandas.filter(b=>b&&b.nome&&b.filtro);
+    const carousel=document.querySelector('.menu-carousel');
+    const wrapper=carousel?carousel.querySelector('.swiper-wrapper'):null;
+    if(wrapper){
+      wrapper.innerHTML='';
+      lista.forEach(b=>{
+        const slide=document.createElement('div');slide.className='swiper-slide';
+        const a=document.createElement('a');a.href='javascript:void(0)';
+        a.onclick=()=>{if(typeof filtrarPorBanda==='function')filtrarPorBanda(b.filtro)};
+        const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.src=b.imagem||'';img.alt=b.nome;
+        const p=document.createElement('p');p.textContent=b.nome;
+        a.appendChild(img);a.appendChild(p);slide.appendChild(a);wrapper.appendChild(slide);
+      });
+      if(window.Swiper){
+        if(carousel.swiper)carousel.swiper.destroy(true,true);
+        new Swiper(carousel,{
+          slidesPerView:2,spaceBetween:10,loop:lista.length>8,
+          navigation:{nextEl:'.menu-carousel .swiper-button-next',prevEl:'.menu-carousel .swiper-button-prev'},
+          breakpoints:{309:{slidesPerView:1},340:{slidesPerView:2},390:{slidesPerView:3},
+            525:{slidesPerView:4},660:{slidesPerView:5},768:{slidesPerView:6},
+            1024:{slidesPerView:7},1280:{slidesPerView:8}}
+        });
+      }
+    }
+    const sel=document.getElementById('selectBandas');
+    if(sel){
+      const atual=sel.value;
+      sel.innerHTML='';
+      const todas=document.createElement('option');todas.value='todos';todas.textContent='Bandas';sel.appendChild(todas);
+      lista.slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')).forEach(b=>{
+        const o=document.createElement('option');o.value=b.filtro;o.textContent=b.nome;sel.appendChild(o);
+      });
+      sel.value=[...sel.options].some(o=>o.value===atual)?atual:'todos';
+    }
+  }
   fetch('produtos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    aplicarBandas(d.bandas);
     if(!d.produtos||!d.produtos.length)return;
     const box=document.querySelector('.container-cards');if(!box)return;
     window.__produtosGerenciados=d.produtos;
@@ -4673,9 +4714,10 @@ MENU BANDAS
       new Swiper(el,{slidesPerView:1,loop:el.querySelectorAll('.swiper-slide').length>1,
         pagination:{el:el.querySelector('.swiper-pagination'),clickable:true}});
     });
-    // Bandas novas criadas no app entram no filtro, sem mexer nas opções existentes.
+    // Sem o campo "bandas" no JSON, bandas novas dos produtos entram no
+    // filtro. Com o campo, quem manda é a lista gerenciada no app.
     const sel=document.getElementById('selectBandas');
-    if(sel){
+    if(sel&&!Array.isArray(d.bandas)){
       const existentes=new Set(Array.from(sel.options).map(o=>o.value.toLowerCase()));
       [...new Set(d.produtos.map(prod=>prod.banda).filter(Boolean))].forEach(banda=>{
         if(!existentes.has(banda.toLowerCase())){
