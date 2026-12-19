@@ -4629,6 +4629,73 @@ MENU BANDAS
 
 
 
+
+<script>
+/* Produtos gerenciados pelo app: lê produtos.json do repositório.
+   Se o arquivo não existir, mantém os produtos escritos no HTML. */
+(function(){
+  const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  window.__produtosGerenciados=[];window.__produtoGerenciadoIdx=null;
+  window.selecionarProdutoGerenciado=function(i){
+    const prod=window.__produtosGerenciados[i];if(!prod)return;
+    window.__produtoGerenciadoIdx=i;
+    selecionarProduto(prod.nome);
+    if(prod.imagens&&prod.imagens[0])document.getElementById("produtoImagem").src=prod.imagens[0];
+    // Tamanhos com estoque zero ficam indisponíveis para o cliente.
+    document.querySelectorAll("#sabores input[type=checkbox]").forEach(cb=>{
+      const tam=cb.value.replace("Tamanho ","").trim();
+      const qtd=prod.tamanhos?prod.tamanhos[tam]:undefined;
+      const esgotado=(qtd!==undefined&&Number(qtd)<=0);
+      cb.disabled=esgotado;if(esgotado)cb.checked=false;
+      const rotulo=cb.closest("label");
+      if(rotulo){rotulo.style.opacity=esgotado?"0.35":"";rotulo.title=esgotado?"Esgotado":"";}
+    });
+  };
+  fetch('produtos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    if(!d.produtos||!d.produtos.length)return;
+    const box=document.querySelector('.container-cards');if(!box)return;
+    window.__produtosGerenciados=d.produtos;
+    box.innerHTML=d.produtos.map((prod,i)=>{
+      const imgs=(prod.imagens||[]).map(u=>'<div class="swiper-slide"><img src="'+esc(u)+'" alt="'+esc(prod.nome)+'"></div>').join('');
+      const selo=prod.selo?'<div class="selo">'+esc(prod.selo)+'</div>':'';
+      return '<div class="card" data-banda="'+esc(prod.banda)+'" onclick="selecionarProdutoGerenciado('+i+')">'
+        +selo+'<div class="swiper produtoSwiper"><div class="swiper-wrapper">'+imgs+'</div><div class="swiper-pagination"></div></div>'
+        +'<div class="info"><p class="nome-produto">'+esc(prod.nome)+'</p>'
+        +'<p class="preco"><span>Preço</span> R$'+Number(prod.preco).toFixed(2).replace('.',',')+'</p></div></div>';
+    }).join('');
+    if(window.Swiper)box.querySelectorAll('.produtoSwiper').forEach(el=>{
+      new Swiper(el,{slidesPerView:1,loop:el.querySelectorAll('.swiper-slide').length>1,
+        pagination:{el:el.querySelector('.swiper-pagination'),clickable:true}});
+    });
+    // Bandas novas criadas no app entram no filtro, sem mexer nas opções existentes.
+    const sel=document.getElementById('selectBandas');
+    if(sel){
+      const existentes=new Set(Array.from(sel.options).map(o=>o.value.toLowerCase()));
+      [...new Set(d.produtos.map(prod=>prod.banda).filter(Boolean))].forEach(banda=>{
+        if(!existentes.has(banda.toLowerCase())){
+          const o=document.createElement('option');o.value=banda.toLowerCase();o.textContent=banda;sel.appendChild(o);
+        }
+      });
+    }
+    // O carrinho original procura o card pelo nome no onclick; os cards novos
+    // chamam por índice (nomes se repetem), então apontamos o card tocado
+    // durante a adição para ele achar foto/preço do produto certo.
+    if(typeof adicionarAoCarrinho==='function'&&!window.__precoGerenciadoOk){
+      window.__precoGerenciadoOk=true;
+      const original=adicionarAoCarrinho;
+      adicionarAoCarrinho=function(){
+        const i=window.__produtoGerenciadoIdx;
+        const prod=(i===null||i===undefined)?null:window.__produtosGerenciados[i];
+        const card=prod?document.querySelectorAll('.container-cards .card')[i]:null;
+        if(!prod||!card)return original();
+        const antes=card.getAttribute('onclick');
+        card.setAttribute('onclick',"selecionarProduto('"+String(prod.nome).replace(/'/g,"")+"')");
+        try{return original();}finally{card.setAttribute('onclick',antes);}
+      };
+    }
+  }).catch(()=>{});
+})();
+</script>
 </body>
 
 </html>
