@@ -877,32 +877,32 @@
   ],
   "horarios": [
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
    {
-    "aberto": true,
+    "aberto": false,
     "inicio": "09:00",
     "fim": "20:00"
    },
