@@ -4005,7 +4005,18 @@ MENU BANDAS
     `;
 
             if (entrega === "entrega") {
-                mensagem += `\n*Endereço de entrega*\nRua: ${rua}\nNúmero: ${numero}\nBairro: ${bairro}\n\n`;
+                mensagem += `\n*Endereço de entrega*\nRua: ${rua}\nNúmero: ${numero}\nBairro: ${bairro}\n`;
+                // Link clicavel do Maps com o endereco do cliente (tele-entrega)
+                const partesEndereco = [rua.trim(), numero.trim(), bairro.trim()]
+                    .filter(Boolean)
+                    .join(", ");
+                if (partesEndereco) {
+                    const enderecoMaps = partesEndereco + ", Palmeira das Missões - RS";
+                    const linkMaps = "https://www.google.com/maps/search/?api=1&query=" +
+                        encodeURIComponent(enderecoMaps);
+                    mensagem += `📍 Localização: ${linkMaps}\n`;
+                }
+                mensagem += `\n`;
             }
 
             mensagem += `*Data:* ${data} *Horário:* ${hora}\n\n`;
