@@ -183,6 +183,49 @@ upgrade-insecure-requests;
                 padding: 10px 0;
             }
 
+            /* Promoção relâmpago (contador gerenciado pelo app) */
+            .promo-relampago {
+                margin: 10px;
+                padding: 10px 14px;
+                border-radius: 10px;
+                background: linear-gradient(90deg, #7a0000, #d90429 55%, #7a0000);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 6px 14px;
+                text-align: center;
+                box-shadow: 0 2px 8px rgba(0,0,0,.25);
+            }
+
+            .promo-relampago-titulo {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: 800;
+                letter-spacing: .6px;
+                text-transform: uppercase;
+                font-size: 16px;
+            }
+
+            .promo-relampago-titulo svg {
+                width: 20px;
+                height: 20px;
+                flex: none;
+            }
+
+            .promo-relampago-contador {
+                font-size: 26px;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
+                background: rgba(0,0,0,.35);
+                border-radius: 8px;
+                padding: 2px 12px;
+                line-height: 1.25;
+            }
+
+
             .swiper-slide {
                 text-align: center;
                 display: flex;
@@ -1739,6 +1782,13 @@ MENU BANDAS
         </div>
 
 
+
+        <!-- Promoção relâmpago: contador gerenciado pelo app (config.promoRelampago).
+             Fica escondida até o produtos.json ligar uma promoção dentro do prazo. -->
+        <div id="promoRelampago" class="promo-relampago" style="display:none" role="timer" aria-label="Contagem regressiva da promoção">
+            <span class="promo-relampago-titulo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span id="promoRelampagoTitulo">Promoção relâmpago</span></span>
+            <span class="promo-relampago-contador" id="promoRelampagoContador">00:00:00</span>
+        </div>
 
         <div class="menu-carousel swiper">
             <div class="swiper-wrapper">
@@ -3405,6 +3455,9 @@ MENU BANDAS
 
             document.querySelector(".container-cards").style.display = "flex";
             document.querySelector(".menu-carousel").style.display = "block";
+            const faixaPromo = document.getElementById("promoRelampago");
+            if (faixaPromo) faixaPromo.style.display =
+                (window.__promoRelampagoFim && window.__promoRelampagoFim > Date.now()) ? "" : "none";
 
             // 🔥 deixa o CSS decidir
             document.querySelector(".banner-container.desktop").style.display = "";
@@ -3435,6 +3488,8 @@ MENU BANDAS
             document.querySelector(".banner-container.desktop").style.display = "none";
             document.querySelector(".banner-container.mobile").style.display = "none";
             document.querySelector(".menu-carousel").style.display = "none";
+            const faixaPromoProduto = document.getElementById("promoRelampago");
+            if (faixaPromoProduto) faixaPromoProduto.style.display = "none";
 
             document.getElementById("produtoSelecionado").classList.remove("hidden");
             document.getElementById("produtoNome").innerText = nomeProduto;
@@ -3621,6 +3676,8 @@ MENU BANDAS
             document.querySelector('.banner-container.desktop').style.display = 'none';
             document.querySelector('.banner-container.mobile').style.display = 'none';
             document.querySelector('.menu-carousel').style.display = 'none';
+            const faixaPromoCarrinho = document.getElementById('promoRelampago');
+            if (faixaPromoCarrinho) faixaPromoCarrinho.style.display = 'none';
 
             // Mostrar carrinho
             document.getElementById('carrinho').classList.remove('hidden');
@@ -4779,10 +4836,48 @@ MENU BANDAS
       }
     }
   }
+  // Promoção relâmpago gerenciada pelo app: config.promoRelampago
+  // {ativo, titulo, fim}. Sem o campo, desligada ou vencida, a faixa
+  // entre os banners e o filtro de bandas nem aparece (fallback).
+  // Ao zerar, ela some sozinha, sem recarregar a página.
+  function aplicarPromoRelampago(config){
+    const faixa=document.getElementById('promoRelampago');
+    if(!faixa)return;
+    const promo=config&&config.promoRelampago;
+    const fim=(promo&&promo.ativo)?Date.parse(promo.fim||''):NaN;
+    if(!fim||fim<=Date.now()){faixa.style.display='none';window.__promoRelampagoFim=0;return;}
+    const titulo=document.getElementById('promoRelampagoTitulo');
+    if(titulo)titulo.textContent=String(promo.titulo||'').trim()||'Promoção relâmpago';
+    const contador=document.getElementById('promoRelampagoContador');
+    window.__promoRelampagoFim=fim;
+    const pad=n=>String(n).padStart(2,'0');
+    const tick=()=>{
+      const resta=fim-Date.now();
+      if(resta<=0){
+        faixa.style.display='none';window.__promoRelampagoFim=0;
+        if(window.__promoRelampagoTimer)clearInterval(window.__promoRelampagoTimer);
+        return;
+      }
+      const total=Math.floor(resta/1000);
+      const dias=Math.floor(total/86400);
+      const horas=Math.floor((total%86400)/3600);
+      const min=Math.floor((total%3600)/60);
+      const seg=total%60;
+      if(contador)contador.textContent=(dias>0?dias+'d ':'')+pad(horas)+':'+pad(min)+':'+pad(seg);
+      // Não reaparece por cima das telas de produto/carrinho, que escondem
+      // banners e filtro: só mostra se o carrossel de bandas estiver visível.
+      const carousel=document.querySelector('.menu-carousel');
+      faixa.style.display=(carousel&&carousel.style.display==='none')?'none':'';
+    };
+    tick();
+    if(window.__promoRelampagoTimer)clearInterval(window.__promoRelampagoTimer);
+    window.__promoRelampagoTimer=setInterval(tick,1000);
+  }
   fetch('produtos.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
     aplicarBandas(d.bandas);
     aplicarBanners(d.banners);
     aplicarConfig(d.config);
+    aplicarPromoRelampago(d.config);
     if(!d.produtos||!d.produtos.length)return;
     const box=document.querySelector('.container-cards');if(!box)return;
     window.__produtosGerenciados=d.produtos;
