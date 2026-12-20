@@ -913,7 +913,7 @@
    }
   ],
   "promoRelampago": {
-   "ativo": true,
+   "ativo": false,
    "titulo": "Promoção relâmpago",
    "fim": "2026-12-23T02:22:00.000Z"
   }
