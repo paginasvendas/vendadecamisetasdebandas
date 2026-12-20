@@ -911,6 +911,11 @@
     "inicio": "09:00",
     "fim": "20:00"
    }
-  ]
+  ],
+  "promoRelampago": {
+   "ativo": true,
+   "titulo": "Promoção relâmpago",
+   "fim": "2026-12-23T02:22:00.000Z"
+  }
  }
 }
