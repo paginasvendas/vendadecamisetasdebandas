@@ -10,10 +10,10 @@
     "https://github.com/paginasvendas/vendadecamisetas/blob/main/IMAGENS/ACDC3.jpeg?raw=true"
    ],
    "tamanhos": {
-    "P": 0,
-    "M": 0,
-    "G": 0,
-    "GG": 0,
+    "P": 5,
+    "M": 5,
+    "G": 5,
+    "GG": 5,
     "XGG": 7
    }
   },
